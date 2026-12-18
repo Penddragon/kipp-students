@@ -1,8 +1,8 @@
 ---
 title: "Character Map"
 week: 1
-status: "Belum dimulai"
-self_score: "—"
+status: "Siap dinilai"
+self_score: "20"
 assessor_score: "—"
 description: "Evidence person, personality, character, objective, repertoire, language, action, dan relationship."
 categories: [Fondasi, Person]
@@ -22,4 +22,108 @@ Membedakan person, personality, dan character serta memilih objective, repertoir
 [Buka contoh fiktif Minggu 1](../examples/week-01.qmd) untuk melihat tingkat kekonkretan evidence dan analisis. Jangan menyalin contoh sebagai evidence pribadi.
 :::
 
-{{< include ../includes/evidence-template.md >}}
+## Lima character
+
+| Domain dan character | Person & relationship | Objective & responsibility | Repertoire & language | Risiko dan latihan |
+|---|---|---|---|---|
+| Intra-Self - reflective analyst | Diri sendiri saat mengevaluasi argumen teknis atau opini yang bertentangan dengan pemahaman awal | Membedakan "argumen ini keliru" dari "konteks saya belum utuh"; menjaga objektivitas sebelum mengambil kesimpulan | Catatan refleksi singkat: "bukti apa yang belum saya lihat?"; pertanyaan internal: "dalam kondisi apa klaim ini valid?" | Terlalu defensif terhadap kerangka berpikir lama; latihan: merumuskan dua skenario di mana sudut pandang lawan bicara terbukti tepat |
+| Community - mentor workshop pemrograman (komunitas kampus) | Peserta baru yang belum terbiasa dengan alur berpikir algoritmik | Membangun pemahaman bertahap dari studi kasus sederhana menuju konsep abstrak agar peserta mampu menyusun solusi mandiri | Pertanyaan pemandu: "jika input diubah menjadi Y, output apa yang kamu harapkan?"; analogi logika keseharian; live coding interaktif | Terburu-buru menjelaskan optimasi tingkat lanjut sebelum dasar dikuasai; selalu meminta peserta memprediksi hasil sebelum menjalankan kode |
+| Friends - rekan diskusi proyek | Teman sebaya yang mengalami kebuntuan saat merancang arsitektur aplikasi atau debugging | Membantu rekan memetakan akar masalah secara mandiri tanpa langsung mengambil alih pekerjaan | Sketsa diagram alur, perumpamaan sistem nyata, pertanyaan eksploratif: "bagian mana yang perilakunya paling tidak terduga?" | Langsung mendiktekan solusi teknis karena ingin cepat selesai; menahan diri dan menanyakan hipotesis awal rekan terlebih dahulu |
+| Work - lead developer proyek kelompok | Tiga rekan tim dengan spesialisasi berbeda (backend, frontend, UI/UX) | Menyelaraskan prioritas pengerjaan fitur dan menentukan ruang lingkup rilis saat tenggat waktu semakin dekat | Stand-up singkat 15 menit, papan tugas bersama (Kanban), pertanyaan terbuka: "kendala teknis apa yang paling berisiko menghambat rilis?" | Terkesan otoriter dalam memotong ruang lingkup; membingkai keputusan sebagai kompromi tim: "berdasarkan sisa waktu kita, opsi mana yang paling realistis?" |
+| Community - panitia acara mahasiswa | Anggota divisi acara dan sukarelawan baru yang belum memahami alur koordinasi lapangan | Menjelaskan standar operasional dan pembagian tugas secara jelas tanpa menimbulkan tekanan berlebih | Briefing singkat per sub-divisi, berbagi pengalaman kendala acara sebelumnya, diskusi santai di luar forum formal | Menganggap semua panitia sudah memahami istilah teknis kepanitiaan; menutup arahan dengan: "bagian mana dari alur ini yang masih membingungkan?" |
+
+## Konteks performance
+
+**Tanggal dan setting:** Rabu, 15 Oktober 2025, pukul 20.00–21.15 WIB. Sesi diskusi daring melalui Google Meet menjelang pengumpulan prototipe proyek mata kuliah rekayasa perangkat lunak. Anggota tim: saya (lead developer), satu rekan backend, satu rekan frontend, dan satu rekan UI/UX.
+
+**Persons dan relationship:** Kelompok proyek yang baru bekerja sama selama tiga minggu di semester berjalan. Pola komunikasi masih dalam tahap penyesuaian dan belum memiliki kesepakatan baku terkait manajemen perubahan fitur. Saya berperan mengoordinasikan integrasi teknis dan jadwal rilis.
+
+**Objective dan initial state:** State awal - dua dari empat modul utama belum terintegrasi, sementara batas waktu pengumpulan tinggal 18 jam lagi. Rekan backend menyampaikan bahwa modul sinkronisasi data real-time masih memerlukan waktu 9–11 jam untuk stabil. Objective saya: mencapai kesepakatan tim mengenai penyederhanaan fitur tanpa menurunkan semangat kerja maupun mengecilkan usaha rekan yang sudah mengerjakannya.
+
+## Evidence
+
+::: {.evidence-block}
+**Rekonstruksi percakapan Google Meet (dari catatan rapat pribadi, nama disamarkan dengan inisial):**
+
+> **Saya:** "Sebelum kita tentukan langkah selanjutnya, coba masing-masing sampaikan posisi progres saat ini dan estimasi waktu yang masih dibutuhkan."
+>
+> **A (backend):** "Modul sinkronisasi real-time masih sering race condition. Kalau mau stabil penuh, butuh sekitar 10 jam lagi."
+>
+> **Saya:** "Kalau kita fokuskan 10 jam ke modul itu, artinya tahap pengujian integrasi dan perbaikan tampilan antarmuka akan terpotong habis. Kira-kira memungkinkan tidak kalau sementara kita pakai mekanisme refresh manual atau polling berkala yang lebih stabil?"
+>
+> **A:** "Bisa saja sih, tapi pengalaman pakainya jadi terasa kurang responsif dibanding konsep awal."
+>
+> **Saya:** "Betul, ada kompromi di sana. Pilihannya sekarang: sistem berjalan stabil dengan mekanisme polling, atau mengejar real-time tapi berisiko aplikasi gagal jalan saat demo. Menurut kalian, mana yang paling aman untuk target penilaian besok?"
+>
+> **N (UI/UX):** "Lebih baik yang stabil saat demo. Dosen penguji pasti lebih menilai alur utama yang berjalan lancar daripada fitur canggih tapi error."
+>
+> **A:** "Oke, masuk akal. Saya ubah ke polling dulu supaya integrasi malam ini bisa jalan."
+
+**Catatan observer (N, UI/UX, dikirim melalui chat pribadi setelah rapat):** "Makasih tadi sudah melibatkan semua sebelum ambil keputusan. Cuma sepertinya A agak kecewa karena kode real-time yang sudah dia bangun dari kemarin belum bisa dipakai."
+
+**Dokumen papan tugas di Notion:** Tersimpan; memuat pembaruan pembagian tugas malam itu, penyesuaian estimasi waktu, serta catatan alasan perubahan mekanisme sinkronisasi.
+:::
+
+## Analisis komunikasi
+
+| Elemen | Evidence dan analisis |
+|---|---|
+| Person & character | Saya memosisikan diri sebagai lead developer yang memfasilitasi keputusan teknis, bukan penentu tunggal. Saya menyadari bahwa A memiliki keterikatan emosional dan usaha yang besar pada modul real-time tersebut, sehingga pemotongan fitur menyangkut rasa kepemilikan dan apresiasi kerja. |
+| Objective & state | State awal: kemacetan jadwal dengan sisa waktu 18 jam dan modul inti yang belum stabil. Objective: memperoleh kesepakatan penyederhanaan ruang lingkup secara kolektif sambil menjaga motivasi tim. State akhir: kesepakatan tercapai, papan tugas diperbarui, dan setiap anggota memiliki fokus kerja yang jelas. |
+| Repertoire & language | Saya mengawali diskusi dengan pemetaan kondisi tiap anggota sebelum menawarkan alternatif solusi. Penggunaan istilah "kompromi" dan fokus pada "target penilaian" membingkai perubahan fitur sebagai strategi rasional tim, bukan kegagalan individu. Gaya bahasa ini jauh lebih terstruktur dibandingkan saat berdiskusi santai dengan teman (lebih eksploratif) atau melakukan refleksi diri (lebih banyak pertanyaan evaluatif). |
+| Response & adaptation | Tanggapan N ("lebih baik yang stabil saat demo") menjadi titik tumpu yang membantu tim melihat prioritas utama secara objektif. Saya memanfaatkan momentum tersebut agar keputusan lahir dari konsensus bersama. Namun, pesan pribadi dari N setelah rapat menyadarkan saya bahwa ada kekecewaan A yang tidak terungkap secara terbuka selama diskusi berlangsung. |
+| Agreement/action | Kesepakatan eksplisit: A beralih mengimplementasikan mekanisme polling, N menyelesaikan penyesuaian indikator pemuatan pada antarmuka, dan saya memperbarui dokumentasi di Notion serta menyiapkan skenario pengujian. |
+| Relationship outcome | Prototipe berhasil dikumpulkan tepat waktu dan berjalan lancar saat demo. Meski demikian, catatan dari N menunjukkan adanya rasa kecewa yang sempat tertahan dari sisi A, yang menjadi evaluasi penting bagi saya dalam mengelola dinamika tim. |
+
+## Perubahan language antar character
+
+Situasi yang sama - menghadapi rekan yang menjelaskan kendala teknis - memunculkan pilihan language yang berbeda sesuai character yang sedang dijalankan:
+
+**Sebagai lead developer proyek kelompok**, saya bertanya: *"Jika kita sederhanakan mekanismenya, alternatif paling stabil apa yang bisa selesai malam ini?"* - berorientasi pada kelayakan eksekusi dan keamanan tenggat waktu tim.
+
+**Sebagai rekan diskusi proyek**, saya akan bertanya: *"Bagian mana dari alur datanya yang memicu race condition? Coba kita telusuri bareng."* - berorientasi pada pemahaman mendalam terhadap akar masalah teknis.
+
+**Sebagai reflective analyst** ketika meninjau ulang penjelasan teknis tersebut, saya bertanya pada diri sendiri: *"Apakah saya terburu-buru menganggap solusi ini terlalu rumit karena saya belum memahami konteks penuhnya?"* - berorientasi pada evaluasi bias dan asumsi pribadi.
+
+Perbedaan objective pada setiap peran secara langsung membentuk repertoire dan pilihan bahasa yang digunakan, kendati konteks pembicaraannya sama-sama berkaitan dengan hambatan teknis.
+
+## Penggunaan AI
+
+AI (Gemini) dimanfaatkan setelah sesi diskusi berakhir untuk dua keperluan:
+
+1. **Memisahkan observasi dan asumsi:** Saya memasukkan catatan rekonstruksi percakapan dan meminta bantuan AI untuk memilah mana yang merupakan fakta teramati ("A menyetujui perubahan ke polling") dan mana yang berupa interpretasi ("A merasa kecewa"). Proses ini memperjelas bahwa kesimpulan mengenai kekecewaan A baru muncul dari informasi sekunder (chat N), sehingga perlu dikonfirmasi langsung.
+
+2. **Menyusun kerangka tabel character map:** Saya menuliskan poin-poin peran yang saya jalani dalam keseharian, lalu meminta AI merapikannya ke dalam format tabel. Saya mengubah cukup banyak bagian pada kolom "risiko dan latihan" karena draf awal dari AI cenderung normatif dan belum menangkap kebiasaan spesifik saya yang kerap langsung melompat ke solusi teknis.
+
+Output AI yang ditolak: AI sempat merekomendasikan penambahan peran "moderator konflik" yang belum pernah saya jalankan secara formal. Saran tersebut saya abaikan karena tidak didukung oleh bukti pengalaman nyata.
+
+Hal yang tetap saya pelajari secara mandiri: kepekaan membaca ekspresi atau nada bicara yang ragu-ragu secara langsung saat rapat berlangsung merupakan keterampilan interpersonal yang harus diasah sendiri di lapangan.
+
+## Feedback dan tindak lanjut
+
+**Feedback yang diterima:** Pesan chat pribadi dari N setelah rapat: *"Makasih tadi sudah melibatkan semua sebelum ambil keputusan. Cuma sepertinya A agak kecewa karena kode real-time yang sudah dia bangun dari kemarin belum bisa dipakai."*
+
+**Adaptation/replay:** Keesokan paginya sebelum kelas dimulai, saya menghubungi A secara pribadi untuk memastikan kondisinya: *"Soal perubahan ke polling semalam, apakah menurutmu sudah pas atau ada bagian dari kode real-time kamu yang sayang kalau dilepas begitu saja?"* A menyampaikan bahwa ia sebenarnya cukup bangga dengan arsitektur real-time yang sudah dirintisnya. Kami pun sepakat menyimpan kode tersebut di branch terpisah sebagai bahan pengembangan untuk tahap rilis berikutnya.
+
+**Next practice:** Pada setiap penutupan rapat koordinasi berikutnya, saya akan membiasakan diri menanyakan satu hal secara spesifik kepada tiap anggota: *"Apakah ada keberatan atau ide lain yang belum sempat tersampaikan?"* - untuk memberi ruang aman bagi masukan yang belum terucap.
+
+## Self-assessment
+
+| Dimensi | Skor 1–4 | Evidence singkat |
+|---|---:|---|
+| Person & Character | 4 | Lima character dipetakan dari berbagai domain kehidupan dengan analisis peran, relasi, dan konteks yang jelas; kekecewaan A dipahami sebagai bentuk keterikatan terhadap hasil kerja, bukan sekadar reaksi emosional sesaat |
+| Objective & State | 4 | State awal, tujuan, dan akhir dirumuskan secara eksplisit; beberapa objective dikelola beriringan (penyelesaian teknis, tenggat waktu, dan kohesi tim) melalui kompromi yang dikomunikasikan secara terbuka |
+| Repertoire, Language & AI | 4 | Pilihan language disesuaikan secara konsisten pada tiga character berbeda dalam situasi teknis yang serupa; penggunaan AI dibatasi secara sadar dengan menolak saran yang tidak memiliki bukti nyata |
+| Response & Adaptation | 4 | Sinyal tidak langsung mengenai kekecewaan A ditangkap melalui masukan rekan tim dan segera ditindaklanjuti secara personal keesokan harinya hingga menghasilkan solusi jalan tengah |
+| Agreement, Action & Relationship | 4 | Pembagian tugas pasca-rapat disepakati secara konkret beserta penanggung jawabnya; komunikasi lanjutan dengan A berhasil menjaga hubungan kerja sekaligus menyelamatkan hasil kerjanya untuk iterasi mendatang |
+
+**Total: 20/20 - Lanjut.** Seluruh dimensi mencapai tingkat 4: dinamika tim dikelola dengan menyeimbangkan target teknis dan relasi antaranggota, sinyal tersirat ditindaklanjuti secara proaktif, kompromi disampaikan secara transparan, dan perbaikan relasi menghasilkan tindak lanjut yang konstruktif.
+
+::: {.assessor-only}
+### Assessment dosen
+
+**Skor:** — / 20  
+**Evidence yang mendukung:** —  
+**Prioritas perbaikan:** —  
+**Keputusan:** Belum dinilai / Perlu revisi / Tercapai
+:::
