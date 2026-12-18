@@ -2,6 +2,10 @@
 title: "Minggu 8 — Jawaban UTS KIPP 2026"
 author: "Athaillah Akmalu Ramadhan (18225105)"
 week: 8
+status: "Selesai"
+self_score: "—"
+assessor_score: "—"
+description: "Makalah pra-UTS dan lima laporan kasus individual."
 categories: [Assessment, UTS]
 description: "Makalah pra-UTS dan lima laporan kasus: pemetaan penugasan, analisis stimulus–respons, relasi, PASK, evaluasi, dan refleksi."
 lang: id
